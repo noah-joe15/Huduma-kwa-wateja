@@ -7,22 +7,9 @@
 <link rel="icon" type="image/png" href="tantrade-logo.png">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{
-  --blue:#0057a8; --blue-dark:#003c71; --green:#00854a;
-  --ink:#101826; --muted:#5c6b7a; --border:#e3eaf3; --card:#fff;
-  --spill-x:50%; --spill-y:50%; --spill-size:0%; --spill-duration:900ms;
-}
+:root{--blue:#0057a8;--blue-dark:#003c71;--green:#00854a;--ink:#101826;--muted:#5c6b7a;--border:#e3eaf3;--card:#fff}
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:'Inter',sans-serif;background:linear-gradient(180deg,#faf7ef,#f3eee1);min-height:100vh;color:var(--ink);line-height:1.6}
-
-/* ===== DARK MODE ROOT ===== */
-html.dark{
-  --blue:#4da3ff; --blue-dark:#8ecbff; --green:#4ade80;
-  --ink:#eaf3ff; --muted:#9fb8d9; --border:rgba(255,255,255,.08); --card:#0b1a2e;
-  background:linear-gradient(180deg,#061224,#0a1e38);
-  color:var(--ink);
-}
-html.dark body{background:transparent}
 
 /* Header */
 .fb-header{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px 24px;background:rgba(255,255,255,.95);backdrop-filter:blur(12px);border-bottom:2px solid rgba(0,87,168,.15)}
@@ -33,15 +20,6 @@ html.dark body{background:transparent}
 .lang-toggle{display:flex;background:rgba(0,60,113,.08);border-radius:999px;padding:3px}
 .lang-toggle button{border:none;background:transparent;color:var(--muted);font-weight:700;font-size:12px;padding:6px 14px;border-radius:999px;cursor:pointer;transition:.2s}
 .lang-toggle button.active{background:var(--green);color:#fff}
-
-/* Theme toggle button */
-.theme-toggle{
-  width:38px;height:38px;border-radius:999px;border:1.5px solid rgba(0,60,113,.15);
-  background:rgba(0,60,113,.06);cursor:pointer;display:flex;align-items:center;justify-content:center;
-  color:var(--blue-dark);transition:all .25s ease;margin-left:8px;flex-shrink:0;
-}
-.theme-toggle:hover{background:rgba(0,60,113,.12);transform:rotate(15deg)}
-.theme-toggle svg{width:18px;height:18px}
 
 /* Main Content */
 .landing-main{max-width:900px;margin:0 auto;padding:40px 20px 60px}
@@ -79,88 +57,12 @@ html.dark body{background:transparent}
 .info-list li:last-child{border-bottom:none}
 .info-list li svg{width:20px;height:20px;color:var(--green);flex:none;margin-top:2px}
 
-/* ===== STATS ROW (count-up odometer + append-bottom) ===== */
+/* Stats Row */
 .stats-row{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:32px}
 @media(min-width:640px){.stats-row{grid-template-columns:repeat(4,1fr)}}
-.stat-card{
-  position:relative;overflow:hidden;
-  background:rgba(255,255,255,.6);backdrop-filter:blur(10px);
-  border:1px solid rgba(255,255,255,.5);border-radius:14px;
-  padding:22px 16px 20px;text-align:center;
-  transition:transform .3s ease,box-shadow .3s ease;
-}
-.stat-card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(28,37,48,.10)}
-.stat-card::before{
-  content:'';position:absolute;top:0;left:0;right:0;height:2px;
-  background:linear-gradient(90deg,transparent,rgba(0,87,168,.35),transparent);
-  opacity:0;transition:opacity .5s ease .2s;
-}
-.stat-card.in::before{opacity:1}
-.stat-card::after{
-  content:'';position:absolute;left:14px;right:14px;bottom:0;height:3px;border-radius:3px 3px 0 0;
-  background:linear-gradient(90deg,var(--blue),var(--green));
-  transform:scaleX(0);transform-origin:left center;
-  transition:transform .7s cubic-bezier(.22,.61,.36,1) .25s;
-}
-.stat-card.in::after{transform:scaleX(1)}
-.stat-card b{display:block;font-size:30px;font-weight:800;line-height:1;color:var(--blue-dark);margin-bottom:4px;letter-spacing:-.5px;min-height:30px}
+.stat-card{background:rgba(255,255,255,.6);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.5);border-radius:14px;padding:20px 16px;text-align:center}
+.stat-card b{display:block;font-size:28px;color:var(--blue-dark);margin-bottom:4px}
 .stat-card span{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
-
-/* Odometer internals (count-up) */
-.odo{display:inline-flex;align-items:baseline;justify-content:center;gap:1px;font-size:30px;font-weight:800;line-height:1}
-.odo-num{display:inline-block;font-size:30px;font-weight:800;line-height:1;min-width:1ch;text-align:center}
-.odo-suffix{display:inline-block;font-size:30px;font-weight:800;line-height:1;opacity:0;transform:translateY(6px);transition:opacity .5s ease .45s,transform .5s ease .45s}
-.stat-card.in .odo-suffix{opacity:1;transform:translateY(0)}
-.odo-text{display:inline-block;font-size:30px;font-weight:800;line-height:1;opacity:0;transform:translateY(10px);transition:opacity .6s ease .15s,transform .6s ease .15s}
-.stat-card.in .odo-text{opacity:1;transform:translateY(0)}
-
-@media(prefers-reduced-motion:reduce){
-  .odo-suffix,.odo-text,.stat-card::after,.stat-card::before{transition:none}
-}
-
-/* ===== PAINT SPILL OVERLAY ===== */
-.spill-overlay{
-  position:fixed;inset:0;z-index:9999;pointer-events:none;
-  background:linear-gradient(180deg,#061224,#0a1e38);
-  clip-path:circle(var(--spill-size) at var(--spill-x) var(--spill-y));
-  transition:clip-path var(--spill-duration) cubic-bezier(.4,0,.2,1);
-}
-html.dark .spill-overlay{--spill-size:150%}
-
-/* ===== DARK MODE OVERRIDES ===== */
-html.dark .fb-header{background:rgba(10,30,56,.85);border-bottom-color:rgba(77,163,255,.15)}
-html.dark .fb-logo{background:#0b1a2e;box-shadow:0 4px 12px rgba(0,0,0,.4)}
-html.dark .hero,
-html.dark .info-section,
-html.dark .feature-card,
-html.dark .stat-card{
-  background:rgba(11,26,46,.7);
-  border-color:rgba(77,163,255,.12);
-  box-shadow:0 8px 32px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.04);
-}
-html.dark .hero::before{background:linear-gradient(180deg,rgba(255,255,255,.05),transparent)}
-html.dark .hero-badge{background:rgba(74,222,128,.1);border-color:rgba(74,222,128,.25);color:var(--green)}
-html.dark .btn-secondary{background:rgba(11,26,46,.9);border-color:rgba(77,163,255,.2);color:var(--ink)}
-html.dark .btn-secondary:hover{background:rgba(77,163,255,.1);border-color:var(--blue)}
-html.dark .info-list li{border-bottom-color:rgba(255,255,255,.06)}
-html.dark .landing-footer{border-top-color:rgba(255,255,255,.06)}
-html.dark .theme-toggle{border-color:rgba(77,163,255,.2);background:rgba(77,163,255,.08);color:#ffd27a}
-html.dark .theme-toggle:hover{background:rgba(77,163,255,.15)}
-html.dark .stat-card::after{background:linear-gradient(90deg,#4da3ff,#4ade80);box-shadow:0 0 12px rgba(77,163,255,.6)}
-html.dark .stat-card::before{background:linear-gradient(90deg,transparent,rgba(77,163,255,.5),transparent)}
-html.dark .stat-card b{color:#eaf3ff}
-html.dark .stat-card span{color:#9fb8d9}
-html.dark .feature-icon{background:rgba(77,163,255,.15);color:#4da3ff}
-html.dark .feature-card h3{color:#8ecbff}
-html.dark .info-section h2{color:#8ecbff}
-html.dark .info-section p{color:#9fb8d9}
-html.dark .info-list li svg{color:#4ade80}
-html.dark .hero h1{color:#eaf3ff}
-html.dark .hero p{color:#9fb8d9}
-html.dark .fb-brand span{color:#9fb8d9}
-html.dark .lang-toggle{background:rgba(77,163,255,.08)}
-html.dark .lang-toggle button{color:#9fb8d9}
-html.dark .lang-toggle button.active{background:var(--green);color:#fff}
 
 /* Footer */
 .landing-footer{text-align:center;padding:32px 20px;color:var(--muted);font-size:13px;border-top:1px solid rgba(227,234,243,.6);margin-top:40px}
@@ -181,24 +83,14 @@ html.dark .lang-toggle button.active{background:var(--green);color:#fff}
 </head>
 <body>
 
-<!-- Paint spill overlay -->
-<div class="spill-overlay" id="spillOverlay"></div>
-
 <header class="fb-header">
   <div class="fb-brand">
     <img src="tantrade-logo.png" alt="TANTRADE - Tanzania Trade Development Authority" class="fb-logo">
     <span data-i18n="brandSub">Kuridhika kwa Huduma kwa Wateja</span>
   </div>
-  <div style="display:flex;align-items:center;gap:8px">
-    <div class="lang-toggle">
-      <button id="langEn" onclick="setLang('en')">EN</button>
-      <button id="langSw" class="active" onclick="setLang('sw')">SW</button>
-    </div>
-    <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
-      <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-      </svg>
-    </button>
+  <div class="lang-toggle">
+    <button id="langEn" onclick="setLang('en')">EN</button>
+    <button id="langSw" class="active" onclick="setLang('sw')">SW</button>
   </div>
 </header>
 
@@ -223,10 +115,22 @@ html.dark .lang-toggle button.active{background:var(--green);color:#fff}
 
   <!-- STATS -->
   <div class="stats-row">
-    <div class="stat-card"><b class="odo" data-raw="2min">2min</b><span data-i18n="stat1">Muda wa Kujaza</span></div>
-    <div class="stat-card"><b class="odo" data-raw="100%">100%</b><span data-i18n="stat2">Ya Siri</span></div>
-    <div class="stat-card"><b class="odo" data-raw="24/7">24/7</b><span data-i18n="stat3">Inapatikana</span></div>
-    <div class="stat-card"><b class="odo" data-raw="EN/SW">EN/SW</b><span data-i18n="stat4">Lugha</span></div>
+    <div class="stat-card">
+      <b>2min</b>
+      <span data-i18n="stat1">Muda wa Kujaza</span>
+    </div>
+    <div class="stat-card">
+      <b>100%</b>
+      <span data-i18n="stat2">Ya Siri</span>
+    </div>
+    <div class="stat-card">
+      <b>24/7</b>
+      <span data-i18n="stat3">Inapatikana</span>
+    </div>
+    <div class="stat-card">
+      <b>EN/SW</b>
+      <span data-i18n="stat4">Lugha</span>
+    </div>
   </div>
 
   <!-- FEATURES -->
@@ -357,121 +261,32 @@ function setLang(lang) {
   document.querySelectorAll('.lang-toggle button').forEach(btn => btn.classList.remove('active'));
   const activeBtn = document.getElementById(lang === 'en' ? 'langEn' : 'langSw');
   if (activeBtn) activeBtn.classList.add('active');
+
   const t = translations[lang];
   document.querySelectorAll('[data-i18n]').forEach(el => {
     const key = el.getAttribute('data-i18n');
-    if (t[key]) el.textContent = t[key];
+    if (t[key]) {
+      el.textContent = t[key];
+    }
   });
+
+  // Persist so the survey page (feedback.js) opens in the same language
   localStorage.setItem('fb_lang', lang);
 }
 
-function startSurvey() { window.location.href = 'feedback.html'; }
-function learnMore() { document.querySelector('.info-section').scrollIntoView({ behavior: 'smooth' }); }
-
-/* ===== COUNT-UP ODOMETER ===== */
-const REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-function buildOdometer(el) {
-  const raw = el.getAttribute('data-raw') || el.textContent.trim();
-  const card = el.closest('.stat-card');
-  const m = raw.match(/^(\d+)(.*)$/);
-  el.textContent = '';
-  if (!m) {
-    const s = document.createElement('span');
-    s.className = 'odo-text';
-    s.textContent = raw;
-    el.appendChild(s);
-    if (card) card.classList.add('in');
-    return;
-  }
-  const target = parseInt(m[1], 10);
-  const suffix = m[2];
-  const num = document.createElement('span');
-  num.className = 'odo-num';
-  num.textContent = REDUCED ? target : 0;
-  el.appendChild(num);
-  if (suffix) {
-    const suf = document.createElement('span');
-    suf.className = 'odo-suffix';
-    suf.textContent = suffix;
-    el.appendChild(suf);
-  }
-  if (card) card.classList.add('in');
-  if (REDUCED) return;
-  const dur = 900;
-  const start = performance.now();
-  function tick(now) {
-    const p = Math.min(1, (now - start) / dur);
-    const eased = 1 - Math.pow(1 - p, 3);
-    num.textContent = Math.round(eased * target);
-    if (p < 1) requestAnimationFrame(tick);
-    else num.textContent = target;
-  }
-  requestAnimationFrame(tick);
-}
-function initOdometers() {
-  const els = document.querySelectorAll('.odo');
-  if (!('IntersectionObserver' in window)) { els.forEach(buildOdometer); return; }
-  const io = new IntersectionObserver((entries, obs) => {
-    entries.forEach(e => { if (e.isIntersecting) { buildOdometer(e.target); obs.unobserve(e.target); } });
-  }, { threshold: 0.4 });
-  els.forEach(el => io.observe(el));
+function startSurvey() {
+  window.location.href = 'feedback.html';
 }
 
-/* ===== PAINT SPILL DARK MODE ===== */
-const SUN = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
-const MOON = '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>';
-
-function applyTheme(theme, spillFrom) {
-  const overlay = document.getElementById('spillOverlay');
-  const icon = document.getElementById('themeIcon');
-  const root = document.documentElement;
-  if (theme === 'dark') {
-    if (spillFrom) {
-      overlay.style.setProperty('--spill-x', spillFrom.x + 'px');
-      overlay.style.setProperty('--spill-y', spillFrom.y + 'px');
-      overlay.style.setProperty('--spill-size', '0%');
-      root.classList.add('dark');
-      void overlay.offsetWidth;
-      overlay.style.setProperty('--spill-size', '150%');
-    } else {
-      root.classList.add('dark');
-    }
-    icon.innerHTML = MOON;
-  } else {
-    if (spillFrom) {
-      overlay.style.setProperty('--spill-x', spillFrom.x + 'px');
-      overlay.style.setProperty('--spill-y', spillFrom.y + 'px');
-      overlay.style.setProperty('--spill-size', '150%');
-      void overlay.offsetWidth;
-      overlay.style.setProperty('--spill-size', '0%');
-      setTimeout(() => root.classList.remove('dark'), 900);
-    } else {
-      root.classList.remove('dark');
-    }
-    icon.innerHTML = SUN;
-  }
-  localStorage.setItem('fb_theme', theme);
+function learnMore() {
+  document.querySelector('.info-section').scrollIntoView({ behavior: 'smooth' });
 }
 
-function initTheme() {
-  const saved = localStorage.getItem('fb_theme') || 'light';
-  applyTheme(saved, null);
-}
-
-document.getElementById('themeToggle').addEventListener('click', function(e) {
-  const isDark = document.documentElement.classList.contains('dark');
-  const rect = this.getBoundingClientRect();
-  const spillFrom = { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
-  applyTheme(isDark ? 'light' : 'dark', spillFrom);
-});
-
-/* Initialize language + theme + odometers */
+// Initialize language on load. Default = Swahili. Runs immediately (script is at end of body).
 (function () {
-  const savedLang = localStorage.getItem('fb_lang') || 'sw';
-  setLang(savedLang);
+  const saved = localStorage.getItem('fb_lang') || 'sw';
+  setLang(saved);
   document.documentElement.style.scrollBehavior = 'smooth';
-  initTheme();
-  initOdometers();
 })();
 </script>
 
