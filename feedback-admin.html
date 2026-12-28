@@ -119,9 +119,11 @@ body.admin-page, .admin-page {
 
   <div id="admLogin" class="fb-card fb-login">
     <h1>Admin Login</h1>
-    <p class="fb-sub">Feedback dashboard access</p>
-    <div class="fb-field"><label>Password</label><input id="admPass" type="password" onkeyup="if(event.key==='Enter')adminLogin()"></div>
-    <button class="fb-btn" onclick="adminLogin()">Login</button>
+    <p class="fb-sub">Feedback dashboard access — staff accounts only</p>
+    <div class="fb-field"><label for="admEmail">Email</label><input id="admEmail" type="email" autocomplete="username" onkeyup="if(event.key==='Enter')adminLogin()"></div>
+    <div class="fb-field"><label for="admPass">Password</label><input id="admPass" type="password" autocomplete="current-password" onkeyup="if(event.key==='Enter')adminLogin()"></div>
+    <p id="admError" role="alert" style="color:#d64545;font-size:13px;font-weight:600;min-height:18px;margin:8px 0 0"></p>
+    <button class="fb-btn" id="admLoginBtn" onclick="adminLogin()">Login</button>
   </div>
 
   <div id="admBox" class="hidden">
@@ -216,6 +218,6 @@ body.admin-page, .admin-page {
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
-<script src="feedback-admin.js?v=17"></script>
+<script src="feedback-admin.js?v=18"></script>
 </body>
 </html>

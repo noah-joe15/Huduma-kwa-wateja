@@ -2,7 +2,8 @@ const sb = supabase.createClient(
   'https://fmaaudmdgmgklvqcmvad.supabase.co',
   'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZtYWF1ZG1kZ21na2x2cWNtdmFkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODcxMzk2MjMsImV4cCI6MjEwMjcxNTYyM30.yGKizF1gywUIctA_VKDVuI9YO8rH7i-kfQ2RfDb2u_E'
 );
-const ADM_PASS = 'tantrade@2026';
+// Auth is handled by Supabase Auth (email + password) and enforced
+// server-side by RLS policies — see supabase/migrations/0001_enable_rls.sql.
 
 // The 6 rated attributes (1-5 + N/A scale) used for the T2B chart & KPI
 const QS = ['q3','q4','q5','q6','q7','q8'];
@@ -102,24 +103,61 @@ const glassTubes = {
   }
 };
 
-// ===== AUTH =====
-function adminLogin(){
-  if(document.getElementById('admPass').value === ADM_PASS){
-    sessionStorage.setItem('fbAdmin','1');
-    enterAdmin();
-  }else alert('Wrong password');
+// ===== AUTH (Supabase Auth) =====
+function authError(msg){
+  var el = document.getElementById('admError');
+  if(el) el.textContent = msg;
 }
-function adminLogout(){ sessionStorage.removeItem('fbAdmin'); location.reload(); }
-function enterAdmin(){
-  if(sessionStorage.getItem('fbAdmin')!=='1') return;
+
+async function adminLogin(){
+  var email = document.getElementById('admEmail').value.trim();
+  var password = document.getElementById('admPass').value;
+  authError('');
+  if(!email || !password){ authError('Enter your email and password.'); return; }
+
+  var btn = document.getElementById('admLoginBtn');
+  btn.disabled = true; btn.textContent = 'Signing in...';
+  try{
+    var r = await sb.auth.signInWithPassword({ email: email, password: password });
+    if(r.error){
+      authError('Invalid email or password.');
+      return;
+    }
+    document.getElementById('admPass').value = '';
+    enterAdmin();
+  }catch(err){
+    authError('Sign-in failed. Check your connection and try again.');
+  }finally{
+    btn.disabled = false; btn.textContent = 'Login';
+  }
+}
+
+async function adminLogout(){
+  await sb.auth.signOut();
+  location.reload();
+}
+
+async function enterAdmin(){
+  var s = await sb.auth.getSession();
+  if(!s.data.session) return;
   document.getElementById('admLogin').classList.add('hidden');
   document.getElementById('admBox').classList.remove('hidden');
   loadAll();
 }
 
+// If the session expires or is revoked mid-use, return to the login screen.
+sb.auth.onAuthStateChange(function(event){
+  if(event === 'SIGNED_OUT') location.reload();
+});
+
 // ===== DATA =====
 async function loadAll(){
   var r = await sb.from('survey_responses').select('*').order('created_at',{ascending:false});
+  if(r.error){
+    console.error('Load error:', r.error);
+    alert('Failed to load responses: ' + r.error.message);
+    return;
+  }
   allRows = r.data || [];
   rows = allRows.slice();
   populateRegionFilter();
@@ -773,5 +811,5 @@ async function generateReportPDF(){
   doc.save(`TANTRADE_Survey_Report_${new Date().toISOString().slice(0,10)}.pdf`);
 }
 
-// Auto-login for development convenience
+// Resume an existing signed-in session on page load (no auto-login bypass).
 enterAdmin();
