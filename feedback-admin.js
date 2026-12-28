@@ -2,7 +2,7 @@ const sb = supabase.createClient(
   'https://fmaaudmdgmgklvqcmvad.supabase.co',
   'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZtYWF1ZG1kZ21na2x2cWNtdmFkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODcxMzk2MjMsImV4cCI6MjEwMjcxNTYyM30.yGKizF1gywUIctA_VKDVuI9YO8rH7i-kfQ2RfDb2u_E'
 );
-const ADM_PASS = 'tantrade@000';
+const ADM_PASS = 'tantrade@2026';
 
 // The 6 rated attributes (1-5 + N/A scale) used for the T2B chart & KPI
 const QS = ['q3','q4','q5','q6','q7','q8'];
